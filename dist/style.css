@@ -125,7 +125,7 @@
 /* ===== 2026-11 restructure: shared nav, story intro, sub-pages ===== */
 nav a[aria-current=page]{color:var(--orange);font-weight:700}
 @media(max-width:1180px){nav{gap:20px;font-size:15px}}
-@media(max-width:980px){header{flex-wrap:wrap;row-gap:10px}header nav{order:3;width:100%;margin-left:0;gap:18px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}header .languages{margin-left:auto}html{scroll-padding-top:135px}}
+@media(max-width:1280px){header{flex-wrap:wrap;row-gap:10px}header nav{order:3;width:100%;margin-left:0;gap:18px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}header .languages{margin-left:auto}html{scroll-padding-top:135px}}
 @media(max-width:720px){header nav{justify-content:flex-start;gap:16px}header nav a:last-child{display:inline}}
 
 /* Hero visual: the logo, then the story intro takes its place. */
@@ -241,7 +241,7 @@ code.inline{font:14px monospace;background:#102e3014;padding:2px 6px;overflow-wr
 .callout strong{display:block;font:800 28px 'Barlow Condensed',sans-serif;margin-bottom:6px}
 @media(max-width:1000px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:30px}}
 @media(max-width:720px){.page-hero{padding:50px 6% 55px}.page-hero h1{font-size:78px}.page-split{display:block}.page-split img{margin-top:35px}.sec{padding:58px 6%}.sec h2{font-size:62px}.grid-2,.grid-3,.grid-4{display:block}.item{margin-bottom:30px}.post-list a{grid-template-columns:1fr;gap:6px}.steps li{grid-template-columns:40px 1fr;gap:10px}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.yt.short{max-width:none}.hero-visual{max-width:90vw}}
-@media(max-width:980px){header nav{min-width:0;max-width:100%}}
+@media(max-width:1280px){header nav{min-width:0;max-width:100%}}
 .guide-step>div{min-width:0}
 @media(max-width:720px){.spi-section h2,.sec h2{font-size:clamp(44px,13vw,62px);overflow-wrap:anywhere}}
 @media(max-width:720px){.hero h1{font-size:clamp(46px,14.5vw,65px)}.hero>div{min-width:0;max-width:100%}.page-hero h1{font-size:clamp(50px,15vw,78px)}}
@@ -254,3 +254,22 @@ code.inline{font:14px monospace;background:#102e3014;padding:2px 6px;overflow-wr
 .term-shot img{image-rendering:pixelated;background:#121214}
 .term-grid{margin-bottom:45px}
 .term-grid .figure figcaption{margin-top:10px;font-size:15px;opacity:.85}
+
+/* eight pages in the bar: the names stay on one line, the bar tightens before the 980 px break */
+header nav a{white-space:nowrap}
+.brand{white-space:nowrap}
+@media(min-width:1281px) and (max-width:1440px){header{gap:24px}header nav{gap:18px}header nav a{font-size:15px}}
+
+/* Spider-Diorama page: the hanging spider, the click-to-play program, the cheat sheet cards */
+.diorama-spider .spider-box{background:#101216;display:flex;justify-content:center;position:relative;overflow:hidden}
+.diorama-spider .spider-box::before{content:"";position:absolute;left:50%;top:0;width:3px;height:8%;transform:translateX(-50%);background:#3ee6f0;opacity:.7}
+.diorama-spider .spider-box img{width:min(92%,500px);margin-top:8%;margin-bottom:4%}
+.diorama-play{margin-top:40px;background:#101216;border:1px solid #102e3040}
+.diorama-play iframe{display:block;width:100%;height:min(80vh,780px);min-height:560px;border:0;background:#101216}
+.diorama-launch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:min(60vh,560px);min-height:380px;border:0;background:radial-gradient(ellipse at 50% 0%,#1d2530 0%,#101216 60%);color:#f2ead3;cursor:pointer;font:700 clamp(26px,3vw,40px) "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.diorama-launch img{width:min(46%,260px)}
+.diorama-launch small{font:500 14px "DM Sans",sans-serif;color:#a9b1a2;letter-spacing:0}
+.diorama-launch:hover span{color:#ff922b}
+.diorama-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px}
+.diorama-cards img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px #0003}
+@media(max-width:820px){.diorama-cards{grid-template-columns:1fr}.diorama-play iframe{height:78vh;min-height:520px}}
