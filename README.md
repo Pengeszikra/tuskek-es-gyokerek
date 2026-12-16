@@ -50,9 +50,11 @@ Then open `http://localhost:8000/`. Select a language in the header or link dire
 
 ## Languages
 
-The ten pages, including `spi3der-film.html`, share `dist/app.js` and load one file from `dist/lang/` with native fetch. English and Hungarian retain the long articles. The other fourteen languages provide shorter guides with links to both originals. The generated Spider Paint manual, recorded conversations, videos, canvas story and external apps retain their source languages. The legal summaries link to the complete statements.
+The ten pages, including `spi3der-film.html`, share `dist/app.js` and load one file from `dist/lang/` with native fetch. All sixteen languages include the full website articles. The reference manual generated from Spider Paint, external articles, embedded applications, videos and English canvas story retain their own languages. The original legal statements remain in English and Hungarian.
 
-Keep message IDs stable when editing HTML. Update the matching JSON files, including guide entries used by `showGuide`. Keep English HTML as the fallback when scripts or language files are unavailable. After regenerating the manual, preserve the surrounding localized header, introduction and footer.
+Each language link has its native name, a language code and a circular flag. The local SVGs come from [flag-icons](https://github.com/lipis/flag-icons) under the [MIT license](dist/flags/LICENSE).
+
+Keep message IDs stable when editing HTML. Update the matching JSON files, including the status messages used by the demos. Keep English HTML as the fallback when scripts or language files are unavailable. After regenerating the manual, preserve the surrounding localized header, introduction and footer.
 
 The R45 loader is a 3Draft scene rendered with WebGPU, WebGL2 or SVG. Drag to orbit it, and use the download link to get `R45-Rakodo.scene.json`. The JavaScript modules under `dist/engine/` are a snapshot of the [3Draft engine](https://github.com/Pengeszikra/3Draft) used by this page. The latest DEV posts are loaded from DEV's public API; the page also links to the [RSS feed](https://dev.to/feed/pengeszikra) and [DEV post map](https://devto-post-map.vercel.app/).
 

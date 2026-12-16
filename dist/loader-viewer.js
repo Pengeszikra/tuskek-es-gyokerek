@@ -87,5 +87,8 @@ try {
   await setMode('webgl2');
   if (mode !== 'webgl2') await setMode('svg');
 } catch (e) {
-  loading.textContent = `Could not load 3Draft scene: ${e.message || e}`;
+  loading.dataset.msg = 'sceneError';
+  loading.textContent = window.workshopText('sceneError','Scene unavailable. Open or download the file.');
+  console.error(e);
 }
+

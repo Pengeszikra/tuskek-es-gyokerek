@@ -8,10 +8,9 @@ const fullLink=document.getElementById('spi3der-demo-full');
 const fallback=document.getElementById('spi3der-demo-fallback');
 let ready=false;
 
-const say=(en,hu)=>{
-  status.dataset.en=en;
-  status.dataset.hu=hu;
-  status.textContent=document.documentElement.lang==='hu'?hu:en;
+const say=(key,fallback)=>{
+  status.dataset.msg=key;
+  status.textContent=window.workshopText(key,fallback);
 };
 
 async function compressedFragment(scene){
@@ -32,17 +31,15 @@ window.addEventListener('message',event=>{
   if(data?.source!=='spi3der-native')return;
   if(data.phase==='native_scene_loaded'){
     ready=true;
-    say('Drag to orbit · scroll to zoom · use the native controls',
-        'Egérhúzással forgatható · görgetéssel nagyítható · natív vezérlők');
+    say('orbit','Drag to orbit · scroll to zoom · use the native controls');
   }else if(data.phase==='native_scene_error'){
-    say('The embedded editor could not load the spider scene.',
-        'A beágyazott szerkesztő nem tudta betölteni a pók jelenetét.');
+    say('spi3der306','The embedded editor could not load the spider scene.');
   }
 });
 
 async function openSpider(){
   try{
-    say('Preparing the spider scene…','A pók jelenetének előkészítése…');
+    say('spi3der307','Preparing the spider scene…');
     const response=await fetch(sceneFile,{cache:'no-cache'});
     if(!response.ok)throw new Error('Scene HTTP '+response.status);
     const scene=await response.json();
@@ -52,14 +49,14 @@ async function openSpider(){
     if(packed.length>1800000)throw new Error('Compressed scene is too large');
     const target=HOST+'?workshop=1#scene='+packed;
     frame.src=target;fullLink.href=target;
-    say('Loading the native spi3der editor…','A natív spi3der szerkesztő betöltése…');
+    say('loading','Loading the native spi3der editor…');
   }catch(error){
     console.error('[Tüskék és Gyökerek] spi3der demo:',error);
     frame.hidden=true;
     fallback.hidden=false;
     fullLink.href=HOST;
-    say('The embedded demo is unavailable in this browser. Open spi3der directly or download the scene.',
-        'A beágyazott bemutató ebben a böngészőben nem érhető el. Nyisd meg a spi3dert, vagy töltsd le a jelenetet.');
+    say('spi3der306','The embedded demo is unavailable in this browser. Open spi3der directly or download the scene.');
   }
 }
 openSpider();
+

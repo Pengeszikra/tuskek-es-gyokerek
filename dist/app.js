@@ -6,23 +6,47 @@ const locales = {
 };
 const body = document.body;
 const siteRoot = document.documentElement;
-const picker = document.createElement('select');
+// Country flags are visual cues. The language name and code identify each link.
+const flags = {hu:'hu',en:'gb',es:'es',pt:'pt',fr:'fr',de:'de',ru:'ru',ar:'sa',
+ hi:'in',zh:'cn',ja:'jp',id:'id',sw:'tz',ha:'ne',am:'et',yo:'ng'};
+const picker = document.querySelector('.languages');
 picker.dir = 'ltr';
+picker.setAttribute('role','group');
 picker.setAttribute('aria-label','Language');
-for (const [code,name] of Object.entries(locales)) {
- const option = new Option(name,code);
- option.lang = code;
- option.dir = 'auto';
- picker.add(option);
+const choices = new Map();
+function updateChoices(active) {
+ for (const [code,link] of choices) {
+  const url = new URL(location.href);
+  url.searchParams.set('lang',code);
+  link.href = url.href;
+  link.setAttribute('aria-current',code === active ? 'true' : 'false');
+ }
 }
-document.querySelector('.languages').replaceChildren(picker);
+for (const [code,name] of Object.entries(locales)) {
+ const link = document.createElement('a');
+ link.lang = link.hreflang = code;
+ link.title = name;
+ link.setAttribute('aria-label',name);
+ const flag = document.createElement('img');
+ flag.src = 'flags/'+flags[code]+'.svg';
+ flag.alt = '';
+ flag.width = flag.height = 18;
+ link.append(flag,code.toUpperCase());
+ link.addEventListener('click',event=>{
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  try { localStorage.setItem('tg.language',code); } catch {}
+ });
+ choices.set(code,link);
+ picker.append(link);
+}
+addEventListener('hashchange',()=>updateChoices(language));
 const current = new URL(location.href);
 const supported = code => Object.hasOwn(locales,code);
 let preferred;
 try { preferred = localStorage.getItem('tg.language'); } catch {}
 const requested = [current.searchParams.get('lang'),preferred,
  ...navigator.languages.map(tag=>tag.split('-')[0]),'en'].find(supported);
-picker.value = requested;
+updateChoices(requested);
 let language = 'en';
 let messages = {};
 const tr = (key,fallback) => messages[key] || fallback;
@@ -35,12 +59,6 @@ function links(lang) {
   link.href = dest.href;
  }
 }
-picker.addEventListener('change',()=>{
- const url = new URL(location.href);
- url.searchParams.set('lang',picker.value);
- try { localStorage.setItem('tg.language',picker.value); } catch {}
- location.assign(url);
-});
 async function localize() {
  try {
   const response = await fetch('lang/'+requested+'.json');
@@ -58,13 +76,11 @@ async function localize() {
    const value = data[el.dataset.msg];
    if (value) el.innerHTML = value;
   }
-  if (data.setup) showGuide(data);
-  document.querySelectorAll('.languages')[0].setAttribute('aria-label',data.language);
   const lead = document.querySelector('main .lead,main p:not(.eyebrow)');
   if (lead) document.querySelector('meta[name=description]')?.setAttribute('content',lead.textContent.trim());
  } catch (error) {
   console.warn('Using English HTML',error);
-  picker.value = 'en';
+  updateChoices('en');
  }
  links(language);
  const url = new URL(location.href);
@@ -155,99 +171,3 @@ terminalLaunch?.addEventListener('click', () => {
  terminalLaunch.setAttribute('aria-expanded', 'true');
  terminalLaunch.hidden = true;
 });
-
-
-// The short editions reuse the original interactive elements and link to both long editions.
-function showGuide(t) {
- const main = document.querySelector('main');
- const page = body.dataset.pageTitle.replace(/\d+$/, '');
- const find = selector => main.querySelector(selector);
- const remove = selectors => main.querySelectorAll(selectors).forEach(el=>el.remove());
- const section = document.createElement('section');
- section.className = 'sec tan quick-guide';
- const box = document.createElement('div');
- box.className = 'sec-inner';
- section.append(box);
- function add(tag, text, id) {
-  const el = document.createElement(tag);
-  el.textContent = text;
-  if (id) el.id = id;
-  box.append(el);
-  return el;
- }
- const source = document.createElement('div');
- source.className = 'links originals';
- source.append(t.original);
- for (const code of ['en','hu']) {
-  const a = document.createElement('a');
-  const url = new URL(location.href);
-  url.searchParams.set('lang',code);
-  a.href = url.href;
-  a.lang = code;
-  a.textContent = locales[code]+' ↗';
-  source.append(a);
- }
- if (page === 'index') {
-  find('.family-card[href*="science"] h3').textContent = t['five-percent18'];
-  remove('#workshop,.mcp-grid > div:first-child,.mcp-connection > span,.wasm-art small');
-  find('.loader-loading').textContent = t.loading;
-  find('.loader-bar strong').textContent = 'R45';
-  find('.principles span').textContent = 'TS + |> · WebAssembly';
-  find('#mcp h2').textContent = 'MCP';
-  main.append(source);
-  return;
- }
- if (page === 'spider-docs') {
-  find('h1').textContent = 'Spider Paint · '+t['five-percent16'];
-  find('.sd-nav').lang = 'en';
-  find('.sd-hero').append(source);
-  return;
- }
- if (page === 'spi3der-film') {
-  find('.film-show').lang = 'en';
-  find('.film-show').dir = 'ltr';
-  find('#cc-replay').lang = language;
-  main.append(source);
-  return;
- }
- remove('figcaption,.spi-kicker,.showcase-top,a[href="#benchmark"]');
- if (page !== 'legal') add('h2',t.use);
- switch (page) {
-  case 'legal': add('p',t.legal147); break;
-  case 'five-percent': add('p',t.quest); break;
-  case 'terminal':
-   add('p',t.deno,'deno');
-   add('pre','cargo install spi3derr');
-   add('pre','deno run -A --unstable-webgpu bin/spider-term.mjs globe');
-   break;
-  case 'science':
-   add('p',t.gaia);
-   for (const demo of main.querySelectorAll('.dna-app')) box.append(demo);
-   break;
-  case 'spider-paint':
-   add('p',t.edit);
-   add('p',t.fly);
-   add('h3','MCP');
-   add('p',t.index129);
-   if (find('.endpoint')) box.append(find('.endpoint'));
-   add('p',t.index131);
-   break;
-  case 'spider-diorama':
-   add('p',t.drive,'play');
-   box.append(find('.diorama-play'));
-   break;
-  case 'spi3der': {
-   add('p',t.setup,'install');
-   add('p',t.index131,'usage');
-   const demo = find('#spi3der-live');
-   add('h3','spi3der','live');
-   box.append(demo);
-   const film = add('a',t.film+' →');
-   film.dataset.langLink = 'spi3der-film.html';
-   break;
-  }
- }
- remove('main > section:not(.page-hero,.video-top,.spi-hero)');
- box.append(source);
- main.append(section);
-}
