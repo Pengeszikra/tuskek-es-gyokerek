@@ -1,6 +1,6 @@
 # Tüskék és Gyökerek
 
-English-first, Hungarian-enabled company page for [spi3der](https://github.com/Pengeszikra/spi3der) (official Claude plugin), [3Draft](https://github.com/Pengeszikra/3Draft), [HEXAW](https://github.com/Pengeszikra/hexaw), Spider Paint, [Spider-Diorama](https://www.reddit.com/r/spider_diorama_dev/) and [spi3derr](https://github.com/Pengeszikra/spi3derr).
+Multilingual workshop site for [spi3der](https://github.com/Pengeszikra/spi3der) (official Claude plugin), [3Draft](https://github.com/Pengeszikra/3Draft), [HEXAW](https://github.com/Pengeszikra/hexaw), Spider Paint, [Spider-Diorama](https://www.reddit.com/r/spider_diorama_dev/) and [spi3derr](https://github.com/Pengeszikra/spi3derr).
 
 [Open the site](https://tuskek-gyokerek.petervivo.chatgpt.site/) (currently owner-only).
 
@@ -20,7 +20,7 @@ Menu order: Tools · spi3der · Spider Paint · Docs · Spider-Diorama · Termin
 | `dist/science.html` | science and education: real catalogue data through MCP, the scale from atoms (planned) to the observable universe |
 | `dist/legal.html` | Legal / Jogi információk: the content responsibility disclaimer in English and Hungarian (from `DISCLAIMER.md` / `DISCLAIMER.hu.md`), linked from every page's footer; `/legal` on Vercel |
 
-All pages share `style.css`, `app.js` (EN/HU switch, language-preserving links, progress bar, click-to-play YouTube, copy buttons, DEV feed) and the same header.
+All pages share `style.css`, `app.js` (16-language selector, language-preserving links, progress bar, click-to-play YouTube, copy buttons, DEV feed) and the same header.
 
 ## Story intro
 
@@ -46,7 +46,13 @@ No build step or package installation is needed. Serve `dist/` over HTTP:
 python3 -m http.server 8000 --directory dist
 ```
 
-Then open `http://localhost:8000/`. Use the EN / HU switch for language.
+Then open `http://localhost:8000/`. Select a language in the header or link directly to a page with `?lang=ar`. An explicit URL takes priority over a saved selection, browser preferences and the English fallback.
+
+## Languages
+
+The ten pages, including `spi3der-film.html`, share `dist/app.js` and load one file from `dist/lang/` with native fetch. English and Hungarian retain the long articles. The other fourteen languages provide shorter guides with links to both originals. The generated Spider Paint manual, recorded conversations, videos, canvas story and external apps retain their source languages. The legal summaries link to the complete statements.
+
+Keep message IDs stable when editing HTML. Update the matching JSON files, including guide entries used by `showGuide`. Keep English HTML as the fallback when scripts or language files are unavailable. After regenerating the manual, preserve the surrounding localized header, introduction and footer.
 
 The R45 loader is a 3Draft scene rendered with WebGPU, WebGL2 or SVG. Drag to orbit it, and use the download link to get `R45-Rakodo.scene.json`. The JavaScript modules under `dist/engine/` are a snapshot of the [3Draft engine](https://github.com/Pengeszikra/3Draft) used by this page. The latest DEV posts are loaded from DEV's public API; the page also links to the [RSS feed](https://dev.to/feed/pengeszikra) and [DEV post map](https://devto-post-map.vercel.app/).
 
@@ -68,3 +74,4 @@ This is a general-purpose 3D creation tool for people and AI agents; the content
 
 `DISCLAIMER.md` (English) and `DISCLAIMER.hu.md` (Hungarian) hold the user- and AI-generated content disclaimer, word for word the same in every repository of the 3Draft / Spider family (Spider-Paint, spi3der, spi3derr, spi3desker, 3Draft, 3Drraft, spider-diorama, the Tüskék és Gyökerek site). Change the wording in all of them at once, never in one alone; do not touch the LICENSE for it. Keep both files in the published package (npm `files`, Cargo `include`), the README's "Content responsibility" section and, where the program has commands, `/legal [en|hu]` (it shows the files through the existing help). No startup popups or recurring confirmations.
 On this site the page is `dist/legal.html` (the same text, word for word); change it together with the two files.
+

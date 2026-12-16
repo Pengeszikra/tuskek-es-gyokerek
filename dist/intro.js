@@ -616,8 +616,8 @@ if (root) {
     frame();
     raf = requestAnimationFrame(tick);
   }
-  function play() { if (playing) return; playing = true; last = performance.now(); toggle.textContent = 'Pause'; toggle.setAttribute('aria-pressed', 'false'); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
-  function pause() { playing = false; toggle.textContent = 'Play'; toggle.setAttribute('aria-pressed', 'true'); }
+  function play() { if (playing) return; playing = true; last = performance.now(); toggle.textContent = window.workshopText('pause','Pause'); toggle.setAttribute('aria-pressed', 'false'); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+  function pause() { playing = false; toggle.textContent = window.workshopText('resume','Play'); toggle.setAttribute('aria-pressed', 'true'); }
   function open() {
     started = true; time = 0;
     root.classList.add('is-playing'); intro.hidden = false; replayBtn.hidden = true;
@@ -655,3 +655,4 @@ if (root) {
     io.observe(root);
   }
 }
+
