@@ -276,3 +276,12 @@ header nav a{white-space:nowrap}
 
 .showcase-top{background:#0b0f12}
 .showcase-top img{display:block;width:100%;height:auto}
+
+/* the story intro plays in the hero's copy box (the box before the logo), not over the logo */
+.hero-copy{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.hero-copy>:not(.intro){transition:opacity .7s}
+.hero-copy.is-playing>:not(.intro){opacity:0}
+.hero-copy .intro{display:grid;place-items:center}
+.hero-copy .intro canvas{width:auto;height:auto}
+.hero-copy .intro-replay{position:static;align-self:flex-start;margin-top:22px}
+.hero-visual.is-playing .logo{opacity:1;transform:none}

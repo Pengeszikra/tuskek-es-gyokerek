@@ -1,5 +1,6 @@
-// Story intro: a silent, self-running canvas animation that takes the place of
-// the hero logo a few seconds after someone lands on the page.
+// Story intro: a silent, self-running canvas animation that plays in the hero's
+// copy box (the box before the logo; the logo stays as it is) a few seconds after
+// someone lands on the page.
 // English only, no audio, no narration — the text on screen carries the story.
 // No dependencies; every scene is drawn with Canvas 2D from simple geometry.
 
@@ -580,7 +581,7 @@ function loadDeepsky() {
 
 
 /* ---------- player ---------- */
-const root = document.getElementById('hero-visual');
+const root = document.getElementById('hero-copy');
 if (root) {
   const intro = root.querySelector('.intro');
   const canvas = intro.querySelector('canvas');
@@ -592,8 +593,10 @@ if (root) {
   let time = 0, last = 0, playing = false, raf = 0, started = false;
 
   function size() {
-    const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-    canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+    // the picture is square: the largest square that fits the box, in its middle
+    const b = intro.getBoundingClientRect(), side = Math.max(1, Math.floor(Math.min(b.width, b.height))), dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.style.width = canvas.style.height = side + 'px';
+    canvas.width = canvas.height = Math.round(side * dpr);
   }
   function frame() {
     ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
