@@ -90,7 +90,18 @@ async function localize() {
  updateProgress();
 }
 links(requested);
+const tryLabels={hu:'Próbáld ki!',en:'Try it',es:'Pruébalo',pt:'Experimenta',fr:'Essaie',de:'Ausprobieren',ru:'Попробовать',ar:'جرّب',hi:'आज़माएँ',zh:'试一试',ja:'試してみる',id:'Coba',sw:'Jaribu',ha:'Gwada',am:'ይሞክሩ',yo:'Gbìyànjú'};
+const tryNav = document.querySelector('header nav a[data-lang-link="index.html#products"], header nav a#try-nav');
+if (tryNav) {
+ tryNav.dataset.langLink = 'index.html';
+ tryNav.removeAttribute('data-msg');
+ tryNav.textContent = tryLabels[requested] || tryLabels.en;
+ const home = /\/(?:index\.html)?$/.test(location.pathname);
+ if (home) tryNav.setAttribute('aria-current','page'); else tryNav.removeAttribute('aria-current');
+ links(requested);
+}
 const localized = localize();
+localized.then(()=>{if(tryNav)tryNav.textContent=tryLabels[language]||tryLabels.en;});
 
 function updateProgress() {
  const bar = document.getElementById('progress');

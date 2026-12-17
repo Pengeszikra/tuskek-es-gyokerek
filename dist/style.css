@@ -382,3 +382,9 @@ body > header .languages a[aria-current=true]{background:var(--ink);color:var(--
 .hero-guide .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:35px}
 .hero-guide .guide-grid h3{margin-bottom:12px}
 @media(max-width:720px){.hero-live .hero-spider{height:46.475dvh;min-height:300.3px}.hero-live .hero-guide{padding:35px 6%}.hero-guide .guide-grid{grid-template-columns:1fr;gap:24px}}
+
+.hero-guide .guide-intro{display:flex;align-items:center;gap:clamp(20px,4vw,65px)}
+.hero-guide .guide-intro h2{flex:none;color:var(--paper);margin:0;font-size:clamp(40px,5vw,76px)}
+.hero-guide .guide-intro .lead{margin:0;font-weight:400;font-size:clamp(16px,1.5vw,22px);max-width:620px}
+.hero-guide .guide-grid h3{color:var(--paper)}
+@media(max-width:900px){.hero-guide .guide-intro{display:block}.hero-guide .guide-intro .lead{margin-top:12px}}
