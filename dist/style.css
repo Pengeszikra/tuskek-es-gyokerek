@@ -338,3 +338,22 @@ html:not(:lang(en),:lang(hu)) .hero h1 {font-size:clamp(2.6rem,6.6vw,7.5rem)}
  body > header .languages {grid-row:2;grid-column:1}
  body > header nav {grid-row:3}
 }
+
+/* Shared masthead: paper top, dark single-row language strip. */
+body > header{background:#e9dfc7;grid-template-columns:auto minmax(0,1fr);gap:10px 2vw;padding:14px 4% 0}
+body > header .brand{grid-column:1;grid-row:1}
+body > header nav{grid-column:2;grid-row:1}
+body > header .languages{grid-column:1/-1;grid-row:2;display:flex;justify-content:safe center;align-items:center;gap:6px;margin:0 -4.35%;padding:6px 4%;background:#0c2225;overflow-x:auto;scrollbar-width:thin;direction:ltr}
+body > header .languages a{flex:none;color:var(--paper);background:transparent;border-color:#f3e8cf44}
+body > header .languages a[aria-current=true]{background:var(--paper);color:var(--ink)}
+body > header .languages a:hover{background:#f3e8cf;color:var(--ink)}
+.hero.hero-live{max-width:none;padding:0;gap:0;grid-template-columns:minmax(0,56fr) minmax(0,44fr);grid-template-rows:auto auto;min-height:0;direction:ltr}
+.hero-live .hero-spider{grid-column:1;grid-row:1;position:relative;background:#0c2225;min-width:0;height:clamp(480px,calc(100svh - 110px),850px)}
+.hero-live .hero-spider iframe{display:block;width:100%;height:100%;border:0;background:#0c2225}
+.hero-live .hero-spider iframe[hidden]{display:none}
+.hero-live #spi3der-demo-fallback:not([hidden]){display:grid;place-items:center;height:100%;color:var(--paper)}
+.hero-live .hero-visual{grid-column:2;grid-row:1;width:90%;max-width:720px;justify-self:end;margin-right:2%}
+.hero-live .hero-copy{grid-column:1/-1;grid-row:2;padding:55px 7%;min-height:420px;direction:inherit}
+html[dir=rtl] .hero-live .hero-copy{direction:rtl}
+@media(max-width:900px){body > header{grid-template-columns:minmax(0,1fr);padding:10px 3% 0}body > header nav{grid-column:1;grid-row:2;justify-content:flex-start}body > header .languages{grid-row:3;margin:0 -3.2%;justify-content:flex-start}body > header .languages a{min-width:26px;font-size:0;padding:2px;border:0}body > header .languages img{width:22px;height:22px}}
+@media(max-width:720px){.hero.hero-live{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-items:center}.hero-live .hero-spider{grid-column:1;grid-row:1;width:100%;height:65dvh;min-height:420px}.hero-live .hero-visual{grid-column:1;grid-row:2;width:min(90%,420px);justify-self:center;margin:0}.hero-live .hero-copy{grid-column:1;grid-row:3;padding:35px 6%;min-height:340px}.hero-live .hero-visual .logo{width:100%;height:100%}}
