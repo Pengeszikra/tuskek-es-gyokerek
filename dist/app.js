@@ -99,6 +99,20 @@ function updateProgress() {
  bar.style.width = `${total > 0 ? scrollY / total * 100 : 0}%`;
 }
 addEventListener('scroll', updateProgress, {passive:true});
+
+// Scrolled down, the masthead folds its language strip away; near the top it shows it again. Two thresholds, so the
+// header's own change of height cannot make it flicker at the edge.
+const masthead = document.querySelector('body > header');
+let compactFrame = 0;
+function updateMasthead() {
+ compactFrame = 0;
+ if (!masthead) return;
+ const compact = masthead.classList.contains('compact');
+ if (!compact && scrollY > 120) masthead.classList.add('compact');
+ else if (compact && scrollY < 24) masthead.classList.remove('compact');
+}
+addEventListener('scroll', () => { compactFrame ||= requestAnimationFrame(updateMasthead); }, {passive:true});
+updateMasthead();
 addEventListener('resize', updateProgress);
 updateProgress();
 

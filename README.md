@@ -20,7 +20,7 @@ Menu order: Tools · spi3der · Spider Paint · Docs · Spider-Diorama · Termin
 | `dist/science.html` | science and education: real catalogue data through MCP, the scale from atoms (planned) to the observable universe |
 | `dist/legal.html` | Legal / Jogi információk: the content responsibility disclaimer in English and Hungarian (from `DISCLAIMER.md` / `DISCLAIMER.hu.md`), linked from every page's footer; `/legal` on Vercel |
 
-All pages share `style.css`, `app.js` (16-language selector, language-preserving links, progress bar, click-to-play YouTube, copy buttons, DEV feed) and the same header.
+All pages share `style.css`, `app.js` (16-language selector, language-preserving links, progress bar, click-to-play YouTube, copy buttons, DEV feed) and the same header: the brand and the menu on paper, the language strip under them in dark. The header stays at the top on every screen size; scrolled down, the language strip folds away, and back at the top it comes back.
 
 ## Story intro
 

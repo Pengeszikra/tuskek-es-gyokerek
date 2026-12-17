@@ -357,3 +357,10 @@ body > header .languages a:hover{background:#f3e8cf;color:var(--ink)}
 html[dir=rtl] .hero-live .hero-copy{direction:rtl}
 @media(max-width:900px){body > header{grid-template-columns:minmax(0,1fr);padding:10px 3% 0}body > header nav{grid-column:1;grid-row:2;justify-content:flex-start}body > header .languages{grid-row:3;margin:0 -3.2%;justify-content:flex-start}body > header .languages a{min-width:26px;font-size:0;padding:2px;border:0}body > header .languages img{width:22px;height:22px}}
 @media(max-width:720px){.hero.hero-live{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-items:center}.hero-live .hero-spider{grid-column:1;grid-row:1;width:100%;height:65dvh;min-height:420px}.hero-live .hero-visual{grid-column:1;grid-row:2;width:min(90%,420px);justify-self:center;margin:0}.hero-live .hero-copy{grid-column:1;grid-row:3;padding:35px 6%;min-height:340px}.hero-live .hero-visual .logo{width:100%;height:100%}}
+
+/* The masthead on every page: sticky everywhere (phones too). Scrolled down, the language strip folds away; back at the
+   top it comes back (app.js sets header.compact). */
+body > header .languages{max-height:60px;transition:max-height .25s ease,padding .25s ease,opacity .2s ease,visibility 0s}
+body > header.compact .languages{max-height:0;padding-block:0;opacity:0;visibility:hidden;overflow:hidden;transition:max-height .25s ease,padding .25s ease,opacity .2s ease,visibility 0s .25s}
+@media(max-width:760px){body > header{position:sticky;top:0}html{scroll-padding-top:100px}}
+@media(prefers-reduced-motion:reduce){body > header .languages,body > header.compact .languages{transition:none}}
