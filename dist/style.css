@@ -364,3 +364,12 @@ body > header .languages{max-height:60px;transition:max-height .25s ease,padding
 body > header.compact .languages{max-height:0;padding-block:0;opacity:0;visibility:hidden;overflow:hidden;transition:max-height .25s ease,padding .25s ease,opacity .2s ease,visibility 0s .25s}
 @media(max-width:760px){body > header{position:sticky;top:0}html{scroll-padding-top:100px}}
 @media(prefers-reduced-motion:reduce){body > header .languages,body > header.compact .languages{transition:none}}
+
+/* Hero proportions and lighter language strip. */
+body > header{border-bottom:0}
+body > header .languages{background:#c3b9a0;border-bottom:0}
+body > header .languages a{color:var(--ink);border-color:#102e3033}
+body > header .languages a[aria-current=true]{background:var(--ink);color:var(--paper)}
+.hero.hero-live{grid-template-columns:minmax(0,67.2fr) minmax(0,32.8fr)}
+.hero-live .hero-spider{height:clamp(312px,calc(65svh - 71.5px),552.5px)}
+@media(max-width:720px){.hero.hero-live{grid-template-columns:minmax(0,1fr)}.hero-live .hero-spider{height:42.25dvh;min-height:273px}}

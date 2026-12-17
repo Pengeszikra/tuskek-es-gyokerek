@@ -43,11 +43,11 @@ async function openSpider(){
     const response=await fetch(sceneFile,{cache:'no-cache'});
     if(!response.ok)throw new Error('Scene HTTP '+response.status);
     const scene=await response.json();
-    if(scene.format!=='3draft-scene'||!Array.isArray(scene.objects)||scene.objects.length<10)
+    if(scene.format!=='3draft-scene'||!Array.isArray(scene.objects))
       throw new Error('Invalid spi3der scene');
     const packed=await compressedFragment(scene);
     if(packed.length>1800000)throw new Error('Compressed scene is too large');
-    const target=HOST+'?target=garden#scene='+packed;
+    const target=HOST+'#scene='+packed;
     frame.src=target;fullLink.href=target;frame.addEventListener('load',()=>say('orbit','Use the native controls to rearrange the scene.'),{once:true});
     say('loading','Loading the native spi3der editor…');
   }catch(error){
