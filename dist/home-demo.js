@@ -47,7 +47,7 @@ async function openSpider(){
       throw new Error('Invalid spi3der scene');
     const packed=await compressedFragment(scene);
     if(packed.length>1800000)throw new Error('Compressed scene is too large');
-    const target=HOST+'?workshop=1#scene='+packed;
+    const target=HOST+'?workshop=1&target='+encodeURIComponent("person #ef6d4e")+'#scene='+packed;
     frame.src=target;fullLink.href=target;
     say('loading','Loading the native spi3der editor…');
   }catch(error){
