@@ -373,3 +373,12 @@ body > header .languages a[aria-current=true]{background:var(--ink);color:var(--
 .hero.hero-live{grid-template-columns:minmax(0,67.2fr) minmax(0,32.8fr)}
 .hero-live .hero-spider{height:clamp(312px,calc(65svh - 71.5px),552.5px)}
 @media(max-width:720px){.hero.hero-live{grid-template-columns:minmax(0,1fr)}.hero-live .hero-spider{height:42.25dvh;min-height:273px}}
+
+/* Taller workshop and first-step guide. */
+.hero-live .hero-spider{height:clamp(343.2px,calc(71.5svh - 78.65px),607.75px)}
+.hero-live .hero-guide{background:var(--orange);color:var(--ink);min-height:0;padding:55px 7%;display:block}
+.hero-guide h2{font-size:clamp(52px,7vw,100px)}
+.hero-guide .lead{max-width:850px}
+.hero-guide .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:35px}
+.hero-guide .guide-grid h3{margin-bottom:12px}
+@media(max-width:720px){.hero-live .hero-spider{height:46.475dvh;min-height:300.3px}.hero-live .hero-guide{padding:35px 6%}.hero-guide .guide-grid{grid-template-columns:1fr;gap:24px}}
