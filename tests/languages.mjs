@@ -5,7 +5,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 const dist = new URL('../dist/', import.meta.url);
 const read = file => readFileSync(new URL(file, dist), 'utf8');
 const files = readdirSync(new URL('lang/', dist)).filter(f => f.endsWith('.json'));
-const pages = readdirSync(dist).filter(f => f.endsWith('.html'));
+// privacy.html and terms.html: the Spider-Forge distribution's own English legal pages, outside the site's languages
+const pages = readdirSync(dist).filter(f => f.endsWith('.html') && !['privacy.html', 'terms.html'].includes(f));
 const base = JSON.parse(read('lang/en.json'));
 const keys = Object.keys(base).sort();
 assert.equal(files.length, 16);

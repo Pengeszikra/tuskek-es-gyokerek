@@ -111,7 +111,7 @@ header = re.sub(r'data-title-en="[^"]*" data-title-hu="[^"]*"', 'data-title-en="
 header = header.replace(' aria-current="page">Spider Paint</a>', '>Spider Paint</a>')
 header = header.replace('<a href="spider-diorama.html" data-lang-link="spider-diorama.html">Spider-Diorama</a>', '<a href="spider-diorama.html" data-lang-link="spider-diorama.html" aria-current="page">Spider-Diorama</a>', 1)
 footer = src[src.index('</main>'):]
-footer = footer.replace('<span>3Draft · HEXAW · Spider Paint · Five Percent', '<span>3Draft · HEXAW · Spider Paint · Spider-Diorama · Five Percent')
+footer = footer.replace('<span>3Draft · HEXAW · Spider Paint · Five Percent', '<span>3Draft · HEXAW · Spider Paint · Spider-Forge · Spider-Diorama · Five Percent')
 footer = footer.replace('<script src="app.js"></script>', '<script src="app.js"></script>' + script)
 (site / 'spider-diorama.html').write_text(header + '<main>' + hero + motto + how + play + cheat + links + footer)
 print('written', (site / 'spider-diorama.html').stat().st_size)
