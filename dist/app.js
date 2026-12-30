@@ -101,6 +101,7 @@ if (tryNav) {
  links(requested);
 }
 const localized = localize();
+window.workshopReady = localized; // planet.js reads the translated texts from the page after this
 localized.then(()=>{if(tryNav)tryNav.textContent=tryLabels[language]||tryLabels.en;});
 
 function updateProgress() {

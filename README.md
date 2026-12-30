@@ -10,7 +10,9 @@ Menu order: Tools · Spider-Forge · spi3der · Spider Paint · Docs · Spider-D
 
 | page | what it is |
 |---|---|
-| `dist/index.html` | the workshop: story intro, how the pieces fit, 3Draft, HEXAW, Spider Paint (R45 model), MCP, DEV journal, sandbox terminal |
+| `dist/index.html` | the front page: "80 problems around the Earth". The visitor says what they want to do; a flying car shows the route on a globe. Two routes can be walked (3D on a website, modelling by hand), four are marked as in progress. Script `dist/planet.js`, styles `dist/planet.css`, files in `dist/assets/planet/` |
+| `dist/moustache-man.html` | how Claude learned to model the moustache man; linked from the front page |
+| `dist/workshop.html` | the previous front page: story intro, how the pieces fit, 3Draft, HEXAW, Spider Paint (R45 model), MCP, DEV journal, sandbox terminal |
 | `dist/five-percent.html` | the Meta VR Start 2026 entry, with the VR training video at the top, the story, the VR guide, more videos and the DEV write-ups |
 | `dist/spider-paint.html` | the first-person workshop / game builder for the community, building with an AI over MCP, replays, the 2015 roots |
 | `dist/spider-diorama.html` | the Reddit Game of the Day 2026 entry: build a little world on a planet inside Reddit; the motto (world-first, surface-first, geometry-first, UI-last), how a world is made, the program to play in the page (Spider Paint's `?diorama` mode: outside Reddit `/daily` downloads the turntable GIF), the four cheat sheet cards, and the subreddit, Devpost and GitHub links |
@@ -21,7 +23,7 @@ Menu order: Tools · Spider-Forge · spi3der · Spider Paint · Docs · Spider-D
 | `dist/science.html` | science and education: real catalogue data through MCP, the scale from atoms (planned) to the observable universe |
 | `dist/legal.html` | Legal / Jogi információk: the content responsibility disclaimer in English and Hungarian (from `DISCLAIMER.md` / `DISCLAIMER.hu.md`), linked from every page's footer; `/legal` on Vercel |
 
-All pages share `style.css`, `app.js` (16-language selector, language-preserving links, progress bar, click-to-play YouTube, copy buttons, DEV feed) and the same header: the brand and the menu on paper, the language strip under them in dark. The header stays at the top on every screen size; scrolled down, the language strip folds away, and back at the top it comes back.
+The front page and the moustache man's story have their own `planet.css` and a shorter header. All other pages share `style.css`; every page uses `app.js` (16-language selector, language-preserving links, progress bar, click-to-play YouTube, copy buttons, DEV feed) and the same header: the brand and the menu on paper, the language strip under them in dark. The header stays at the top on every screen size; scrolled down, the language strip folds away, and back at the top it comes back.
 
 ## Story intro
 
@@ -49,9 +51,13 @@ python3 -m http.server 8000 --directory dist
 
 Then open `http://localhost:8000/`. Select a language in the header or link directly to a page with `?lang=ar`. An explicit URL takes priority over a saved selection, browser preferences and the English fallback.
 
+## Front page
+
+Nothing on it draws continuously: the globe and the shape are redrawn only when the visitor does something, and at most one live player runs, only after a click. All texts, also the ones the script shows, are `data-msg` elements in the HTML (keys `planet-*`), so the script waits for `workshopReady` from `app.js` and reads them from the page.
+
 ## Languages
 
-The ten pages, including `spi3der-film.html`, share `dist/app.js` and load one file from `dist/lang/` with native fetch. All sixteen languages include the full website articles. The reference manual generated from Spider Paint, external articles, embedded applications, videos and English canvas story retain their own languages. The original legal statements remain in English and Hungarian.
+All pages, including `spi3der-film.html`, share `dist/app.js` and load one file from `dist/lang/` with native fetch. All sixteen languages include the full website articles. The reference manual generated from Spider Paint, external articles, embedded applications, videos and English canvas story retain their own languages. The original legal statements remain in English and Hungarian.
 
 Each language link has its native name, a language code and a circular flag. The local SVGs come from [flag-icons](https://github.com/lipis/flag-icons) under the [MIT license](dist/flags/LICENSE).
 
